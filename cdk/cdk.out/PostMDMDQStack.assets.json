@@ -1,0 +1,34 @@
+{
+  "version": "36.0.0",
+  "files": {
+    "606c4dea259a4c36e7e86e9f2df0671bcdfc6c2467a43930abe149ca7a8e2c6f": {
+      "source": {
+        "path": "asset.606c4dea259a4c36e7e86e9f2df0671bcdfc6c2467a43930abe149ca7a8e2c6f",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "current_account-ap-south-1": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-ap-south-1",
+          "objectKey": "606c4dea259a4c36e7e86e9f2df0671bcdfc6c2467a43930abe149ca7a8e2c6f.zip",
+          "region": "ap-south-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-ap-south-1"
+        }
+      }
+    },
+    "47f677ae32733cd2eba33c93ef8922418fb7cbe32c41f311b1e6382ea329327c": {
+      "source": {
+        "path": "PostMDMDQStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-ap-south-1": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-ap-south-1",
+          "objectKey": "47f677ae32733cd2eba33c93ef8922418fb7cbe32c41f311b1e6382ea329327c.json",
+          "region": "ap-south-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-ap-south-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

@@ -1,0 +1,792 @@
+{
+  "version": "tree-0.1",
+  "tree": {
+    "id": "App",
+    "path": "",
+    "children": {
+      "PostMDMDQStack": {
+        "id": "PostMDMDQStack",
+        "path": "PostMDMDQStack",
+        "children": {
+          "DQBucket": {
+            "id": "DQBucket",
+            "path": "PostMDMDQStack/DQBucket",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "PostMDMDQStack/DQBucket/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::S3::Bucket",
+                  "aws:cdk:cloudformation:props": {
+                    "bucketName": "dq-bucket-post-mdm",
+                    "lifecycleConfiguration": {
+                      "rules": [
+                        {
+                          "expirationInDays": 90,
+                          "id": "expire-logs",
+                          "prefix": "logs/",
+                          "status": "Enabled"
+                        }
+                      ]
+                    },
+                    "versioningConfiguration": {
+                      "status": "Enabled"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_s3.CfnBucket",
+                  "version": "2.130.0"
+                }
+              },
+              "Notifications": {
+                "id": "Notifications",
+                "path": "PostMDMDQStack/DQBucket/Notifications",
+                "children": {
+                  "Resource": {
+                    "id": "Resource",
+                    "path": "PostMDMDQStack/DQBucket/Notifications/Resource",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.CfnResource",
+                      "version": "2.130.0"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "constructs.Construct",
+                  "version": "10.5.1"
+                }
+              },
+              "AllowBucketNotificationsToPostMDMDQStackDQTriggerLambdaE6964974": {
+                "id": "AllowBucketNotificationsToPostMDMDQStackDQTriggerLambdaE6964974",
+                "path": "PostMDMDQStack/DQBucket/AllowBucketNotificationsToPostMDMDQStackDQTriggerLambdaE6964974",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::Lambda::Permission",
+                  "aws:cdk:cloudformation:props": {
+                    "action": "lambda:InvokeFunction",
+                    "functionName": {
+                      "Fn::GetAtt": [
+                        "DQTriggerLambda9C4E7B79",
+                        "Arn"
+                      ]
+                    },
+                    "principal": "s3.amazonaws.com",
+                    "sourceAccount": {
+                      "Ref": "AWS::AccountId"
+                    },
+                    "sourceArn": {
+                      "Fn::GetAtt": [
+                        "DQBucket90EF4594",
+                        "Arn"
+                      ]
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_lambda.CfnPermission",
+                  "version": "2.130.0"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_s3.Bucket",
+              "version": "2.130.0"
+            }
+          },
+          "DQAlertTopic": {
+            "id": "DQAlertTopic",
+            "path": "PostMDMDQStack/DQAlertTopic",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "PostMDMDQStack/DQAlertTopic/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::SNS::Topic",
+                  "aws:cdk:cloudformation:props": {
+                    "displayName": "Post-MDM DQ Alerts",
+                    "topicName": "dq-postmdm-alerts"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_sns.CfnTopic",
+                  "version": "2.130.0"
+                }
+              },
+              "your-email@example.com": {
+                "id": "your-email@example.com",
+                "path": "PostMDMDQStack/DQAlertTopic/your-email@example.com",
+                "children": {
+                  "Resource": {
+                    "id": "Resource",
+                    "path": "PostMDMDQStack/DQAlertTopic/your-email@example.com/Resource",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::SNS::Subscription",
+                      "aws:cdk:cloudformation:props": {
+                        "endpoint": "your-email@example.com",
+                        "protocol": "email",
+                        "topicArn": {
+                          "Ref": "DQAlertTopicC8AFFD5B"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_sns.CfnSubscription",
+                      "version": "2.130.0"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_sns.Subscription",
+                  "version": "2.130.0"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_sns.Topic",
+              "version": "2.130.0"
+            }
+          },
+          "DQJobRole": {
+            "id": "DQJobRole",
+            "path": "PostMDMDQStack/DQJobRole",
+            "children": {
+              "ImportDQJobRole": {
+                "id": "ImportDQJobRole",
+                "path": "PostMDMDQStack/DQJobRole/ImportDQJobRole",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.Resource",
+                  "version": "2.130.0"
+                }
+              },
+              "Resource": {
+                "id": "Resource",
+                "path": "PostMDMDQStack/DQJobRole/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::IAM::Role",
+                  "aws:cdk:cloudformation:props": {
+                    "assumeRolePolicyDocument": {
+                      "Statement": [
+                        {
+                          "Action": "sts:AssumeRole",
+                          "Effect": "Allow",
+                          "Principal": {
+                            "Service": "glue.amazonaws.com"
+                          }
+                        },
+                        {
+                          "Action": "sts:AssumeRole",
+                          "Effect": "Allow",
+                          "Principal": {
+                            "Service": "lambda.amazonaws.com"
+                          }
+                        }
+                      ],
+                      "Version": "2012-10-17"
+                    },
+                    "managedPolicyArns": [
+                      {
+                        "Fn::Join": [
+                          "",
+                          [
+                            "arn:",
+                            {
+                              "Ref": "AWS::Partition"
+                            },
+                            ":iam::aws:policy/service-role/AWSGlueServiceRole"
+                          ]
+                        ]
+                      },
+                      {
+                        "Fn::Join": [
+                          "",
+                          [
+                            "arn:",
+                            {
+                              "Ref": "AWS::Partition"
+                            },
+                            ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+                          ]
+                        ]
+                      }
+                    ],
+                    "roleName": "PostMDMDQJobRole"
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_iam.CfnRole",
+                  "version": "2.130.0"
+                }
+              },
+              "DefaultPolicy": {
+                "id": "DefaultPolicy",
+                "path": "PostMDMDQStack/DQJobRole/DefaultPolicy",
+                "children": {
+                  "Resource": {
+                    "id": "Resource",
+                    "path": "PostMDMDQStack/DQJobRole/DefaultPolicy/Resource",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::IAM::Policy",
+                      "aws:cdk:cloudformation:props": {
+                        "policyDocument": {
+                          "Statement": [
+                            {
+                              "Action": [
+                                "s3:GetObject*",
+                                "s3:GetBucket*",
+                                "s3:List*",
+                                "s3:DeleteObject*",
+                                "s3:PutObject",
+                                "s3:PutObjectLegalHold",
+                                "s3:PutObjectRetention",
+                                "s3:PutObjectTagging",
+                                "s3:PutObjectVersionTagging",
+                                "s3:Abort*"
+                              ],
+                              "Effect": "Allow",
+                              "Resource": [
+                                {
+                                  "Fn::GetAtt": [
+                                    "DQBucket90EF4594",
+                                    "Arn"
+                                  ]
+                                },
+                                {
+                                  "Fn::Join": [
+                                    "",
+                                    [
+                                      {
+                                        "Fn::GetAtt": [
+                                          "DQBucket90EF4594",
+                                          "Arn"
+                                        ]
+                                      },
+                                      "/*"
+                                    ]
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "Action": "sns:Publish",
+                              "Effect": "Allow",
+                              "Resource": {
+                                "Ref": "DQAlertTopicC8AFFD5B"
+                              }
+                            },
+                            {
+                              "Action": [
+                                "glue:GetTable",
+                                "glue:GetTables",
+                                "glue:GetDatabase",
+                                "glue:GetPartitions",
+                                "glue:StartJobRun",
+                                "glue:GetJobRun",
+                                "glue:GetJob"
+                              ],
+                              "Effect": "Allow",
+                              "Resource": "*"
+                            },
+                            {
+                              "Action": [
+                                "logs:CreateLogGroup",
+                                "logs:CreateLogStream",
+                                "logs:PutLogEvents"
+                              ],
+                              "Effect": "Allow",
+                              "Resource": "*"
+                            }
+                          ],
+                          "Version": "2012-10-17"
+                        },
+                        "policyName": "DQJobRoleDefaultPolicy4F5325EE",
+                        "roles": [
+                          {
+                            "Ref": "DQJobRoleDF8BD022"
+                          }
+                        ]
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_iam.CfnPolicy",
+                      "version": "2.130.0"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_iam.Policy",
+                  "version": "2.130.0"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_iam.Role",
+              "version": "2.130.0"
+            }
+          },
+          "DQGlueJob": {
+            "id": "DQGlueJob",
+            "path": "PostMDMDQStack/DQGlueJob",
+            "attributes": {
+              "aws:cdk:cloudformation:type": "AWS::Glue::Job",
+              "aws:cdk:cloudformation:props": {
+                "command": {
+                  "name": "glueetl",
+                  "pythonVersion": "3",
+                  "scriptLocation": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "s3://",
+                        {
+                          "Ref": "DQBucket90EF4594"
+                        },
+                        "/scripts/dq_post_mdm_job.py"
+                      ]
+                    ]
+                  }
+                },
+                "defaultArguments": {
+                  "--job-language": "python",
+                  "--enable-metrics": "true",
+                  "--enable-continuous-cloudwatch-log": "true",
+                  "--rules_database": "post_mdm_dq_db",
+                  "--rules_table": "dq_rules_metadata_postmdm",
+                  "--customer_input_path": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "s3://",
+                        {
+                          "Ref": "DQBucket90EF4594"
+                        },
+                        "/input/customer/"
+                      ]
+                    ]
+                  },
+                  "--account_input_path": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "s3://",
+                        {
+                          "Ref": "DQBucket90EF4594"
+                        },
+                        "/input/account/"
+                      ]
+                    ]
+                  },
+                  "--output_path": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "s3://",
+                        {
+                          "Ref": "DQBucket90EF4594"
+                        },
+                        "/output/dq_results/"
+                      ]
+                    ]
+                  },
+                  "--user_id": "pipeline-svc",
+                  "--sns_topic_arn": {
+                    "Ref": "DQAlertTopicC8AFFD5B"
+                  },
+                  "--log_table_path": {
+                    "Fn::Join": [
+                      "",
+                      [
+                        "s3://",
+                        {
+                          "Ref": "DQBucket90EF4594"
+                        },
+                        "/logs/execution_log/"
+                      ]
+                    ]
+                  }
+                },
+                "glueVersion": "4.0",
+                "maxRetries": 0,
+                "name": "dq_validation_postmdm",
+                "numberOfWorkers": 2,
+                "role": {
+                  "Fn::GetAtt": [
+                    "DQJobRoleDF8BD022",
+                    "Arn"
+                  ]
+                },
+                "timeout": 60,
+                "workerType": "G.1X"
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_glue.CfnJob",
+              "version": "2.130.0"
+            }
+          },
+          "DQTriggerLambda": {
+            "id": "DQTriggerLambda",
+            "path": "PostMDMDQStack/DQTriggerLambda",
+            "children": {
+              "Code": {
+                "id": "Code",
+                "path": "PostMDMDQStack/DQTriggerLambda/Code",
+                "children": {
+                  "Stage": {
+                    "id": "Stage",
+                    "path": "PostMDMDQStack/DQTriggerLambda/Code/Stage",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.AssetStaging",
+                      "version": "2.130.0"
+                    }
+                  },
+                  "AssetBucket": {
+                    "id": "AssetBucket",
+                    "path": "PostMDMDQStack/DQTriggerLambda/Code/AssetBucket",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_s3.BucketBase",
+                      "version": "2.130.0"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_s3_assets.Asset",
+                  "version": "2.130.0"
+                }
+              },
+              "Resource": {
+                "id": "Resource",
+                "path": "PostMDMDQStack/DQTriggerLambda/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::Lambda::Function",
+                  "aws:cdk:cloudformation:props": {
+                    "code": {
+                      "s3Bucket": {
+                        "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-ap-south-1"
+                      },
+                      "s3Key": "606c4dea259a4c36e7e86e9f2df0671bcdfc6c2467a43930abe149ca7a8e2c6f.zip"
+                    },
+                    "environment": {
+                      "variables": {
+                        "GLUE_JOB_NAME": "dq_validation_postmdm",
+                        "CUSTOMER_INPUT_PATH": {
+                          "Fn::Join": [
+                            "",
+                            [
+                              "s3://",
+                              {
+                                "Ref": "DQBucket90EF4594"
+                              },
+                              "/input/customer/"
+                            ]
+                          ]
+                        },
+                        "ACCOUNT_INPUT_PATH": {
+                          "Fn::Join": [
+                            "",
+                            [
+                              "s3://",
+                              {
+                                "Ref": "DQBucket90EF4594"
+                              },
+                              "/input/account/"
+                            ]
+                          ]
+                        },
+                        "OUTPUT_PATH": {
+                          "Fn::Join": [
+                            "",
+                            [
+                              "s3://",
+                              {
+                                "Ref": "DQBucket90EF4594"
+                              },
+                              "/output/dq_results/"
+                            ]
+                          ]
+                        },
+                        "RULES_DATABASE": "post_mdm_dq_db",
+                        "RULES_TABLE": "dq_rules_metadata_postmdm",
+                        "SNS_TOPIC_ARN": {
+                          "Ref": "DQAlertTopicC8AFFD5B"
+                        },
+                        "LOG_TABLE_PATH": {
+                          "Fn::Join": [
+                            "",
+                            [
+                              "s3://",
+                              {
+                                "Ref": "DQBucket90EF4594"
+                              },
+                              "/logs/execution_log/"
+                            ]
+                          ]
+                        }
+                      }
+                    },
+                    "functionName": "dq-postmdm-trigger",
+                    "handler": "trigger.handler",
+                    "role": {
+                      "Fn::GetAtt": [
+                        "DQJobRoleDF8BD022",
+                        "Arn"
+                      ]
+                    },
+                    "runtime": "python3.12",
+                    "timeout": 30
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_lambda.CfnFunction",
+                  "version": "2.130.0"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_lambda.Function",
+              "version": "2.130.0"
+            }
+          },
+          "BucketNotificationsHandler050a0587b7544547bf325f094a3db834": {
+            "id": "BucketNotificationsHandler050a0587b7544547bf325f094a3db834",
+            "path": "PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834",
+            "children": {
+              "Role": {
+                "id": "Role",
+                "path": "PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Role",
+                "children": {
+                  "ImportRole": {
+                    "id": "ImportRole",
+                    "path": "PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Role/ImportRole",
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.Resource",
+                      "version": "2.130.0"
+                    }
+                  },
+                  "Resource": {
+                    "id": "Resource",
+                    "path": "PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Role/Resource",
+                    "attributes": {
+                      "aws:cdk:cloudformation:type": "AWS::IAM::Role",
+                      "aws:cdk:cloudformation:props": {
+                        "assumeRolePolicyDocument": {
+                          "Statement": [
+                            {
+                              "Action": "sts:AssumeRole",
+                              "Effect": "Allow",
+                              "Principal": {
+                                "Service": "lambda.amazonaws.com"
+                              }
+                            }
+                          ],
+                          "Version": "2012-10-17"
+                        },
+                        "managedPolicyArns": [
+                          {
+                            "Fn::Join": [
+                              "",
+                              [
+                                "arn:",
+                                {
+                                  "Ref": "AWS::Partition"
+                                },
+                                ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+                              ]
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_iam.CfnRole",
+                      "version": "2.130.0"
+                    }
+                  },
+                  "DefaultPolicy": {
+                    "id": "DefaultPolicy",
+                    "path": "PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Role/DefaultPolicy",
+                    "children": {
+                      "Resource": {
+                        "id": "Resource",
+                        "path": "PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Role/DefaultPolicy/Resource",
+                        "attributes": {
+                          "aws:cdk:cloudformation:type": "AWS::IAM::Policy",
+                          "aws:cdk:cloudformation:props": {
+                            "policyDocument": {
+                              "Statement": [
+                                {
+                                  "Action": "s3:PutBucketNotification",
+                                  "Effect": "Allow",
+                                  "Resource": "*"
+                                }
+                              ],
+                              "Version": "2012-10-17"
+                            },
+                            "policyName": "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleDefaultPolicy2CF63D36",
+                            "roles": [
+                              {
+                                "Ref": "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleB6FB88EC"
+                              }
+                            ]
+                          }
+                        },
+                        "constructInfo": {
+                          "fqn": "aws-cdk-lib.aws_iam.CfnPolicy",
+                          "version": "2.130.0"
+                        }
+                      }
+                    },
+                    "constructInfo": {
+                      "fqn": "aws-cdk-lib.aws_iam.Policy",
+                      "version": "2.130.0"
+                    }
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_iam.Role",
+                  "version": "2.130.0"
+                }
+              },
+              "Resource": {
+                "id": "Resource",
+                "path": "PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Resource",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnResource",
+                  "version": "2.130.0"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "constructs.Construct",
+              "version": "10.5.1"
+            }
+          },
+          "GlueJobFailureAlarm": {
+            "id": "GlueJobFailureAlarm",
+            "path": "PostMDMDQStack/GlueJobFailureAlarm",
+            "children": {
+              "Resource": {
+                "id": "Resource",
+                "path": "PostMDMDQStack/GlueJobFailureAlarm/Resource",
+                "attributes": {
+                  "aws:cdk:cloudformation:type": "AWS::CloudWatch::Alarm",
+                  "aws:cdk:cloudformation:props": {
+                    "alarmActions": [
+                      {
+                        "Ref": "DQAlertTopicC8AFFD5B"
+                      }
+                    ],
+                    "alarmDescription": "Glue DQ job failed",
+                    "alarmName": "dq-postmdm-glue-failure",
+                    "comparisonOperator": "GreaterThanOrEqualToThreshold",
+                    "dimensions": [
+                      {
+                        "name": "JobName",
+                        "value": "dq_validation_postmdm"
+                      }
+                    ],
+                    "evaluationPeriods": 1,
+                    "metricName": "glue.driver.aggregate.numFailedTasks",
+                    "namespace": "Glue",
+                    "period": 300,
+                    "statistic": "Sum",
+                    "threshold": 1
+                  }
+                },
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.aws_cloudwatch.CfnAlarm",
+                  "version": "2.130.0"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.aws_cloudwatch.Alarm",
+              "version": "2.130.0"
+            }
+          },
+          "BucketName": {
+            "id": "BucketName",
+            "path": "PostMDMDQStack/BucketName",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.130.0"
+            }
+          },
+          "GlueJobName": {
+            "id": "GlueJobName",
+            "path": "PostMDMDQStack/GlueJobName",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.130.0"
+            }
+          },
+          "LambdaName": {
+            "id": "LambdaName",
+            "path": "PostMDMDQStack/LambdaName",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.130.0"
+            }
+          },
+          "SNSTopicArn": {
+            "id": "SNSTopicArn",
+            "path": "PostMDMDQStack/SNSTopicArn",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnOutput",
+              "version": "2.130.0"
+            }
+          },
+          "CDKMetadata": {
+            "id": "CDKMetadata",
+            "path": "PostMDMDQStack/CDKMetadata",
+            "children": {
+              "Default": {
+                "id": "Default",
+                "path": "PostMDMDQStack/CDKMetadata/Default",
+                "constructInfo": {
+                  "fqn": "aws-cdk-lib.CfnResource",
+                  "version": "2.130.0"
+                }
+              }
+            },
+            "constructInfo": {
+              "fqn": "constructs.Construct",
+              "version": "10.5.1"
+            }
+          },
+          "BootstrapVersion": {
+            "id": "BootstrapVersion",
+            "path": "PostMDMDQStack/BootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnParameter",
+              "version": "2.130.0"
+            }
+          },
+          "CheckBootstrapVersion": {
+            "id": "CheckBootstrapVersion",
+            "path": "PostMDMDQStack/CheckBootstrapVersion",
+            "constructInfo": {
+              "fqn": "aws-cdk-lib.CfnRule",
+              "version": "2.130.0"
+            }
+          }
+        },
+        "constructInfo": {
+          "fqn": "aws-cdk-lib.Stack",
+          "version": "2.130.0"
+        }
+      },
+      "Tree": {
+        "id": "Tree",
+        "path": "Tree",
+        "constructInfo": {
+          "fqn": "constructs.Construct",
+          "version": "10.5.1"
+        }
+      }
+    },
+    "constructInfo": {
+      "fqn": "aws-cdk-lib.App",
+      "version": "2.130.0"
+    }
+  }
+}

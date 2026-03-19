@@ -1,0 +1,167 @@
+{
+  "version": "36.0.0",
+  "artifacts": {
+    "PostMDMDQStack.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "PostMDMDQStack.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "PostMDMDQStack": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/ap-south-1",
+      "properties": {
+        "templateFile": "PostMDMDQStack.template.json",
+        "terminationProtection": false,
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-ap-south-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-ap-south-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-ap-south-1/47f677ae32733cd2eba33c93ef8922418fb7cbe32c41f311b1e6382ea329327c.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "PostMDMDQStack.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-ap-south-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "PostMDMDQStack.assets"
+      ],
+      "metadata": {
+        "/PostMDMDQStack/DQBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DQBucket90EF4594"
+          }
+        ],
+        "/PostMDMDQStack/DQBucket/Notifications/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DQBucketNotifications6C0768BF"
+          }
+        ],
+        "/PostMDMDQStack/DQBucket/AllowBucketNotificationsToPostMDMDQStackDQTriggerLambdaE6964974": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DQBucketAllowBucketNotificationsToPostMDMDQStackDQTriggerLambdaE6964974B73EA200"
+          }
+        ],
+        "/PostMDMDQStack/DQAlertTopic/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DQAlertTopicC8AFFD5B"
+          }
+        ],
+        "/PostMDMDQStack/DQAlertTopic/your-email@example.com/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DQAlertTopicyouremailexamplecomFC5AC862"
+          }
+        ],
+        "/PostMDMDQStack/DQJobRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DQJobRoleDF8BD022"
+          }
+        ],
+        "/PostMDMDQStack/DQJobRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DQJobRoleDefaultPolicy4F5325EE"
+          }
+        ],
+        "/PostMDMDQStack/DQGlueJob": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DQGlueJob"
+          }
+        ],
+        "/PostMDMDQStack/DQTriggerLambda/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "DQTriggerLambda9C4E7B79"
+          }
+        ],
+        "/PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Role/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleB6FB88EC"
+          }
+        ],
+        "/PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Role/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BucketNotificationsHandler050a0587b7544547bf325f094a3db834RoleDefaultPolicy2CF63D36"
+          }
+        ],
+        "/PostMDMDQStack/BucketNotificationsHandler050a0587b7544547bf325f094a3db834/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BucketNotificationsHandler050a0587b7544547bf325f094a3db8347ECC3691"
+          }
+        ],
+        "/PostMDMDQStack/GlueJobFailureAlarm/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlueJobFailureAlarm0E9EBED2"
+          }
+        ],
+        "/PostMDMDQStack/BucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BucketName"
+          }
+        ],
+        "/PostMDMDQStack/GlueJobName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GlueJobName"
+          }
+        ],
+        "/PostMDMDQStack/LambdaName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "LambdaName"
+          }
+        ],
+        "/PostMDMDQStack/SNSTopicArn": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "SNSTopicArn"
+          }
+        ],
+        "/PostMDMDQStack/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/PostMDMDQStack/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/PostMDMDQStack/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "PostMDMDQStack"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  }
+}
